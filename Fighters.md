@@ -125,3 +125,12 @@ the Cossacks). Crew 3 · 4 t. A priority target — its heavy guns can kill a sh
 
 *Source: [Starlancer Wiki](https://starlancer.fandom.com/) (CC BY-SA 3.0). Minor source typos
 normalized; native-script names preserved.*
+
+---
+
+**Licence** — this page is **[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)**,
+the terms of its source, the [Starlancer Wiki on Fandom](https://starlancer.fandom.com/) and its
+contributors. This project's own reverse-engineering pages are
+**[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** and its code GPL-3.0-only — see
+[Starlancer-OSS](https://github.com/LordBlacksun/Starlancer-OSS). *StarLancer, its code and its
+assets belong to their owners; no licence here covers them.*

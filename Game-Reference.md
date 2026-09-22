@@ -129,3 +129,12 @@ on kill ratios and names; and a few **in-game spellings differ from the wiki's**
 (game) vs *Rameses* (wiki) and **Boridin** (game) vs *Borodin* (wiki). The **game/`.DTE` spelling is
 authoritative for RE cross-referencing**. Where this project measured a value directly from the game
 files, that takes precedence and is flagged.
+
+---
+
+**Licence** — this page is **[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)**,
+the terms of its source, the [Starlancer Wiki on Fandom](https://starlancer.fandom.com/) and its
+contributors. This project's own reverse-engineering pages are
+**[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** and its code GPL-3.0-only — see
+[Starlancer-OSS](https://github.com/LordBlacksun/Starlancer-OSS). *StarLancer, its code and its
+assets belong to their owners; no licence here covers them.*

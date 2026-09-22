@@ -20,12 +20,16 @@ A `.DTE` carries data sections (ships, triggers, globals, strings) plus a block 
 bytecode**, executed event-driven:
 
 1. An engine event (ship destroyed, proximity sphere entered, timer expired) looks up the
-   acting ship's trigger list and tests each record's condition (`TT_*` at `+0x15`) and operands
-   (`FUN_0045CEA0`).
-2. On a match, the record's action id (`+0x16`) spawns a **script thread** (`FUN_0045B8D0`); the
-   block is prefixed by a `u16` byte-length.
-3. The interpreter **`FUN_0045C980`** runs it: fetch one opcode byte → index the **256-entry
-   handler table `DAT_004F6350`** → advance the IP → call the handler, until one returns 0. A
+   acting ship's trigger list and tests each record's condition (`TT_*` at `+0x00`), its qualifier
+   (`+0x15`) and its operands (`FUN_0045CEA0`). A trigger holds **no subject**: it sits in its
+   subject's slice of section 5, reached through the section-7 object table.
+2. On a match, the record's link (`+0x02`) spawns a **script thread** (`FUN_0045B8D0`) at
+   `script + link × 2` — the link is a **halfword** offset into section 6. The block is prefixed
+   by a `u16` byte-length that counts itself; the byte at `+0x16` chooses whether the thread runs
+   at once or from the scheduler.
+3. The interpreter **`FUN_0045C980`** runs it: fetch one opcode byte → index the **86-entry
+   handler table `DAT_004F6350`** (`0x00`–`0x55`; the entries past `0x55` are condition-descriptor
+   data) → advance the IP → call the handler, until one returns 0. A
    per-byte flag array (`DAT_005294D8`) marks yield points for multi-frame scripts.
 4. Command opcodes (`0x21 <index>`) dispatch through the command catalogue `DAT_004F3AD0`
    (installed by `FUN_0045CE30`), which holds each command's implementation, parameter count,
@@ -36,7 +40,7 @@ parameter count of operands.
 
 ## Trigger conditions (`TT_*`)
 
-Condition type at trigger-record `+0x15`. **33 scriptable types, `0x00`–`0x20`** — verified from
+Condition type at trigger-record `+0x00`. **33 scriptable types, `0x00`–`0x20`** — verified from
 the `FUN_0045B330` string array, identical to Starlancer ME's table. (The condition-descriptor
 table `DAT_0052952C` has 35 entries; the 2 past `0x20` are internal/non-scriptable.)
 
@@ -145,7 +149,7 @@ From Starlancer ME's *AI Codes* page, `0x00`–`0x44`:
 | `0x22 <p>` / `0x4D <p>` | Script "part" marker / branch into part |
 | `0x27 <i>` / `0x40 <i>` | Read global value / push global address (write) |
 | `0x3F <i>` | Push array-slot address (lvalue); land-loop branch in the ending context |
-| `0x23`/`0x24` · `0x28` · `0x02`/`0x03` · `0x14` | push-immediate · wait/operand · compare `!=`/`==` · squad test |
+| `0x23`/`0x24` · `0x28` · `0x02`/`0x03` · `0x14` | branch-if-zero (big-endian) · push_constant · compare `==`/`!=` · in-flight-group test |
 
 **Win/lose** (Starlancer ME's observation, matching our decode): the kill condition's `0x40`
 writes a flag; at mission end `0x27` reads it and `0x02/0x03` selects SUCCESS vs FAIL. Missions
@@ -159,3 +163,12 @@ ME** (<https://starlancerme.blogspot.com/>,
 [@CaptainFoster](https://www.youtube.com/@CaptainFoster)). Implementation addresses, parameter
 counts, the VM and struct layouts: this project's static decompilation. See
 [Missions, AI & Scripting](Missions-AI-and-Scripting) for the file format and lifecycle.
+
+---
+
+**Licence** — this page is licensed **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**:
+use it in any project, whatever that project's own licence, with attribution. Code and tools in
+[Starlancer-OSS](https://github.com/LordBlacksun/Starlancer-OSS) remain GPL-3.0-only, and the
+**[Game Reference](Game-Reference)** pages are CC BY-SA 3.0, as they derive from the Starlancer
+Fandom Wiki. *StarLancer, its code and its assets belong to their owners; no licence here covers
+them.*

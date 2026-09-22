@@ -73,3 +73,12 @@ here and cross-checked against our RE (those pages are offered under the same CC
   1,151,021 bytes, OEP `0x004D1210`, 2,200 functions).
 - The binary is **stripped**: functions are `FUN_<addr>` and globals `DAT_<addr>`; names here are
   Ghidra placeholders. Purposes are marked **[verified]** (read in code) or **[inferred]**.
+
+---
+
+**Licence** — this page is licensed **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**:
+use it in any project, whatever that project's own licence, with attribution. Code and tools in
+[Starlancer-OSS](https://github.com/LordBlacksun/Starlancer-OSS) remain GPL-3.0-only, and the
+**[Game Reference](Game-Reference)** pages are CC BY-SA 3.0, as they derive from the Starlancer
+Fandom Wiki. *StarLancer, its code and its assets belong to their owners; no licence here covers
+them.*

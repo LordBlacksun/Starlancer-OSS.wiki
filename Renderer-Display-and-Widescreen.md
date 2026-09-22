@@ -121,3 +121,12 @@ repositioning the few **flight-HUD widgets** that still use a 320×240 grid (`0x
 Widths > ~1280 may hit the back/Z-buffer ceiling inside `srddraw.dll` (outside static view) — pair
 with **dgVoodoo2/DDrawCompat** and verify in-game. (In-game testing is the community's; the project
 builds and verifies statically.)
+
+---
+
+**Licence** — this page is licensed **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**:
+use it in any project, whatever that project's own licence, with attribution. Code and tools in
+[Starlancer-OSS](https://github.com/LordBlacksun/Starlancer-OSS) remain GPL-3.0-only, and the
+**[Game Reference](Game-Reference)** pages are CC BY-SA 3.0, as they derive from the Starlancer
+Fandom Wiki. *StarLancer, its code and its assets belong to their owners; no licence here covers
+them.*

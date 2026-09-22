@@ -41,3 +41,12 @@ Key/joystick binds live in `[KeyConfig]`/`[JoyConfig]` (defaults in `sdefault.tx
 
 **[open]** The byte-level layout *inside* the IFF `'MISS'` chunk and the `0xD0` profile blob were not
 fully field-mapped; that needs diffing real save/profile files against the field accessors.
+
+---
+
+**Licence** — this page is licensed **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**:
+use it in any project, whatever that project's own licence, with attribution. Code and tools in
+[Starlancer-OSS](https://github.com/LordBlacksun/Starlancer-OSS) remain GPL-3.0-only, and the
+**[Game Reference](Game-Reference)** pages are CC BY-SA 3.0, as they derive from the Starlancer
+Fandom Wiki. *StarLancer, its code and its assets belong to their owners; no licence here covers
+them.*

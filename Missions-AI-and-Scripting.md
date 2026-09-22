@@ -58,22 +58,22 @@ on the [Scripting Reference](DTE-Scripting-Reference).
 
 | Offset | Field |
 |---|---|
-| `+0x00` | subject ship / flight-group ref |
+| `+0x00` | **`TT_*` condition** — the event type the trigger watches (`0x00`–`0x1F` in all 2,446 shipped triggers). A trigger holds **no subject**: it is implicit in the section-5 slice the record sits in. |
 | `+0x01` | repeat mode (`0` one-shot, `2` repeat-N via `+0x19`) |
-| `+0x02` | u16 linked action index (`0xFFFF` = none) |
-| `+0x14` | enabled flag |
-| `+0x15` | `TT_*` condition type |
-| `+0x16` | action id → spawns the script thread (`FUN_0045B8D0`) |
+| `+0x02` | `u16` **link** — a **halfword** offset into section 6; the thread starts at `script + link × 2` (`0xFFFF` = none) |
+| `+0x14` | armed flag |
+| `+0x15` | **qualifier** — the component of the subject watched, by index, or `0xFF` for the subject itself (2,168 of 2,446) |
+| `+0x16` | byte passed to the thread starter (`FUN_0045B8D0`): whether the thread runs at once or from the scheduler |
 | `+0x1C…` | operand array (stride 4) |
 
-Dispatch: event → look up subject's trigger list via `DAT_005267C0` → `FUN_0045CEA0` tests
-type + operands → fire-list `DAT_0052ABE0` (stride `0x30`, cap 1000) → action script. Proximity
+Dispatch: event → look up the subject's slice via `DAT_005267C0` → `FUN_0045CEA0` tests armed
+(`+0x14`), condition (`+0x00`), qualifier (`+0x15`), link (`+0x02` ≠ `0xFFFF`) + operands → fire-list `DAT_0052ABE0` (stride `0x30`, cap 1000) → action script. Proximity
 (5/6) is polled in `FUN_0045AF60`.
 
 ## Scripting VM [verified]
 
 A **single bytecode stream** (base `DAT_00525F88`) run by the interpreter **`FUN_0045C980`**:
-fetch one opcode byte → index the **256-entry handler table `DAT_004F6350`** → advance IP → call
+fetch one opcode byte → index the **86-entry handler table `DAT_004F6350`** → advance IP → call
 handler, until one returns 0. Script blocks are `u16`-length-prefixed; the per-byte flag array
 `DAT_005294D8` marks yield points. Two registers of meaning share the stream — **commands**
 (`0x21 <index>` → the catalogue `DAT_004F3AD0`, ~90 of 96 with verified implementation address +
@@ -105,3 +105,12 @@ The numeric trigger/command/AI/ship/pilot tables and observed runtime semantics 
 **Captain Foster / Starlancer ME** (<https://starlancerme.blogspot.com/>,
 [@CaptainFoster](https://www.youtube.com/@CaptainFoster), `email withheld`), who also
 maintains a Python "Mission Ship Editor". This page pairs that with our static decompilation.
+
+---
+
+**Licence** — this page is licensed **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**:
+use it in any project, whatever that project's own licence, with attribution. Code and tools in
+[Starlancer-OSS](https://github.com/LordBlacksun/Starlancer-OSS) remain GPL-3.0-only, and the
+**[Game Reference](Game-Reference)** pages are CC BY-SA 3.0, as they derive from the Starlancer
+Fandom Wiki. *StarLancer, its code and its assets belong to their owners; no licence here covers
+them.*

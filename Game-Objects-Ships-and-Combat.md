@@ -72,3 +72,12 @@ The ship-stat → per-type-template → GO-factory link is now established: a re
 | `0x0046BF20` / `0x0046D090` | **explosions** (`explode.cpp`) — debris burst + named subsystem-debris meshes (e.g. `Kras_l_eng_block`) for component-level destruction. |
 | `0x0040CA50` | per-ship **AI attach/detach** — dispatch table `&PTR_DAT_004E06E0` (stride `0x18`: callback `+8`, priority `+0x14`, name `+0x10`); current AI at GO `+0x684`. |
 | `0x0041FE60` / `0x0041DD70` | **jump/warp gates** (`wgate.cpp`) — `0x88`-byte gate record in a 32-slot table `0x51D1A4`; procedurally generates the ring/tunnel mesh with `sin`/`cos`. |
+
+---
+
+**Licence** — this page is licensed **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**:
+use it in any project, whatever that project's own licence, with attribution. Code and tools in
+[Starlancer-OSS](https://github.com/LordBlacksun/Starlancer-OSS) remain GPL-3.0-only, and the
+**[Game Reference](Game-Reference)** pages are CC BY-SA 3.0, as they derive from the Starlancer
+Fandom Wiki. *StarLancer, its code and its assets belong to their owners; no licence here covers
+them.*

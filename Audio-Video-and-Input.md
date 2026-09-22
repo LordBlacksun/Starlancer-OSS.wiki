@@ -68,3 +68,12 @@ the project never launches the binary.)*
 - `QueryPerformanceCounter` is used only by a developer **profiling stack**, not the gameplay clock.
 - Bink playback is forced to **15 fps** and gated on `BinkWait`, so movies are decoupled from the
   engine frame loop. No per-frame `Sleep`/spin frame-limiter was found in these subsystems. [verified]
+
+---
+
+**Licence** — this page is licensed **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**:
+use it in any project, whatever that project's own licence, with attribution. Code and tools in
+[Starlancer-OSS](https://github.com/LordBlacksun/Starlancer-OSS) remain GPL-3.0-only, and the
+**[Game Reference](Game-Reference)** pages are CC BY-SA 3.0, as they derive from the Starlancer
+Fandom Wiki. *StarLancer, its code and its assets belong to their owners; no licence here covers
+them.*

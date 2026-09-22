@@ -72,3 +72,12 @@ Official mission **titles** (resolve `DAT_004E5C78` → `FUN_00491030` → the s
 load conditions for `mission191` / `mission271` and `mission3` vs `mission311`.
 
 See also: [Missions, AI & Scripting](Missions-AI-and-Scripting) · [`.DTE` Scripting Reference](DTE-Scripting-Reference).
+
+---
+
+**Licence** — this page is licensed **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**:
+use it in any project, whatever that project's own licence, with attribution. Code and tools in
+[Starlancer-OSS](https://github.com/LordBlacksun/Starlancer-OSS) remain GPL-3.0-only, and the
+**[Game Reference](Game-Reference)** pages are CC BY-SA 3.0, as they derive from the Starlancer
+Fandom Wiki. *StarLancer, its code and its assets belong to their owners; no licence here covers
+them.*

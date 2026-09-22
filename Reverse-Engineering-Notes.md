@@ -53,3 +53,12 @@ binary is published. Patches produced from this research should target the user'
 - Enumerate the `.DTE` **action opcodes** (`+0x16`) from the executor `FUN_00453210`.
 - Field-map the IFF `'MISS'` save chunk and the `0xD0` `profile.bin` blob against real files.
 - Document the `.SHP` model format end-to-end (loader `FUN_004A44D0`).
+
+---
+
+**Licence** — this page is licensed **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**:
+use it in any project, whatever that project's own licence, with attribution. Code and tools in
+[Starlancer-OSS](https://github.com/LordBlacksun/Starlancer-OSS) remain GPL-3.0-only, and the
+**[Game Reference](Game-Reference)** pages are CC BY-SA 3.0, as they derive from the Starlancer
+Fandom Wiki. *StarLancer, its code and its assets belong to their owners; no licence here covers
+them.*
