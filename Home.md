@@ -8,6 +8,22 @@ purpose recovered by static reverse-engineering. It contains **no game source co
 > owned copy of the game. We document behaviour, addresses, and formats; we do **not** redistribute
 > the game's code, binaries, or assets. See [Reverse-Engineering Notes](Reverse-Engineering-Notes).
 
+## Where to go
+
+- **To play StarLancer on a modern PC, or to contribute code** — engine work, fixes, mod tools — go
+  to **[OpenReliant](https://github.com/vdmkenny/openreliant)**, the open-source reimplementation of
+  the engine in Zig on SDL3. It installs from your retail discs, runs on Windows, Linux and macOS, and
+  is where the scene's code now goes, ours included.
+- **To understand the original engine or its file formats**, stay here. This wiki and the
+  repository's [`docs/`](https://github.com/LordBlacksun/Starlancer-OSS/tree/main/docs) are the
+  scene's documentation commons, under CC BY 4.0 so that any project may use them.
+- **To run your original CD copy on Windows 10/11**, see the
+  [setup checklist](https://github.com/LordBlacksun/Starlancer-OSS/blob/main/docs/running-on-modern-windows.md)
+  and [Starlancer Studio](https://github.com/LordBlacksun/Starlancer-OSS/releases/latest). That kit is
+  complete and maintained for bug fixes only.
+- **For every project in the scene** and what each may legally take from the others, see
+  [`modding-scene.md`](https://github.com/LordBlacksun/Starlancer-OSS/blob/main/docs/modding-scene.md) §4.
+
 ## What the engine is
 
 Starlancer is a 32-bit Win32 space-combat sim built as a **thin game layer over late-1990s
