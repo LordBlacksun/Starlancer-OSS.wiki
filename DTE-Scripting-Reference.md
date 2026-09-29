@@ -31,9 +31,10 @@ bytecode**, executed event-driven:
    handler table `DAT_004F6350`** (`0x00`–`0x55`; the entries past `0x55` are condition-descriptor
    data) → advance the IP → call the handler, until one returns 0. A
    per-byte flag array (`DAT_005294D8`) marks yield points for multi-frame scripts.
-4. Command opcodes (`0x21 <index>`) dispatch through the command catalogue `DAT_004F3AD0`
+4. Command opcodes (`0x21 <index>`) dispatch through the command catalogue at `0x4F0F50`
    (installed by `FUN_0045CE30`), which holds each command's implementation, parameter count,
-   name and parameter labels.
+   name and parameter labels. (This page said `DAT_004F3AD0` until 2026-09-29. That address is the
+   separate, one-entry AI-function catalogue that follows it and serves the unused opcode `0x4F`.)
 
 So a disassembler can always advance: `0x21`, read the index, consume exactly that command's
 parameter count of operands.
@@ -59,8 +60,9 @@ table `DAT_0052952C` has 35 entries; the 2 past `0x20` are internal/non-scriptab
 ## Executor commands (`0x21 <index>`)
 
 Index + name from Starlancer ME (validated in-game); **parameter count + implementation address**
-from our decompiled catalogue `DAT_004F3AD0` (matched by name). The blog index ≡ catalogue index
-throughout; `(blog only)` = documented by the blog but not separately matched in our walk.
+from our decompiled catalogue at `0x4F0F50` (matched by name). The blog index ≡ catalogue index
+except at `0x16`–`0x19` and `0x26`–`0x2A`, where the catalogue is authoritative (see the repo's
+`docs/dte-scripting-reference.md`); `(blog only)` = documented by the blog but not separately matched in our walk.
 
 | idx | name | p | impl | idx | name | p | impl |
 |---|---|---|---|---|---|---|---|

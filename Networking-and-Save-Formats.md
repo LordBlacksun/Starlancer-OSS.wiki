@@ -6,7 +6,7 @@ All [verified] by reading the decompilation.
 
 | Addr | Role |
 |---|---|
-| `0x004B5C50` | **DPInit** — `CoCreateInstance(DirectPlay)` + address object; provider switch `DAT_005DB8D8`: `0` = IPX, `2` = TCP/IP (IP + port), `3` = modem/serial (baud table 9600…256000). |
+| `0x004B5C50` | **DPInit** — `CoCreateInstance(DirectPlay)` + address object; provider switch `DAT_005DB8D8`: `0` = TCP/IP, `1` = IPX, `2` = modem, `3` = serial (baud table 9600…256000), each loading the stock DirectPlay service-provider GUID (`0x4DCE58`, `0x4DCE68`, `0x4DCE38`, `0x4DCE48`). This row said `0` = IPX, `2` = TCP/IP, `3` = modem/serial until 2026-09-29. |
 | `0x004B6A80` | **DPSYS handler** — message `dwType` `0x03`/`0x05`/`0x21`/`0x31`/`0x101`/`0x103`/`0x109` = create / destroy / delete player, SESSION-LOST, HOST, SET-NAME, CHAT. Player tables `DAT_005DB8F0` (stride `0xFC`) and `DAT_005DB650` (stride `0x3C`); 0x20-byte names. |
 | `0x004B51D0` | DPERR (`0x8877xxxx`) → string decoder. |
 | `0x004BC390` | Winsock-2.0 capability check (`"The game requires Winsock 2.0"`). |

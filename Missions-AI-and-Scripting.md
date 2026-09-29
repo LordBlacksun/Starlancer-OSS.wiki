@@ -41,7 +41,8 @@ triggers `0x3BBF7`, script `0x47BF7`, target list `0x57BF7`. The earlier "our co
 offsets past EOF / inline name strings at `0xB6`" puzzle was *only* the compression: our extracted
 blob is the **packed** form, the blog worked from the **expanded** one — the two efforts now agree
 completely. `tools/dte_parse.py` decodes all 44 missions (`decode` / `sweep`): a clean-room RefPack
-decompressor + the directory + ship/objective/trigger records + a script disassembler.
+decompressor + the directory + ship/objective/trigger/part records + a script disassembler that
+follows control flow (rebuilt 2026-09-29; zero errors across all 44 missions).
 
 > **Campaign‑level view:** how these missions are ordered, numbered, and branched (the progression
 > rule, the in‑game↔`.dte` numbering, the variant/unused files) is in
@@ -75,10 +76,10 @@ Dispatch: event → look up the subject's slice via `DAT_005267C0` → `FUN_0045
 A **single bytecode stream** (base `DAT_00525F88`) run by the interpreter **`FUN_0045C980`**:
 fetch one opcode byte → index the **86-entry handler table `DAT_004F6350`** → advance IP → call
 handler, until one returns 0. Script blocks are `u16`-length-prefixed; the per-byte flag array
-`DAT_005294D8` marks yield points. Two registers of meaning share the stream — **commands**
-(`0x21 <index>` → the catalogue `DAT_004F3AD0`, ~90 of 96 with verified implementation address +
-parameter count) and **micro-ops** (compare / immediate / global read-write, the if/else
-machinery). This **resolves** the previous open question of how the action opcodes were
+`DAT_005294D8` marks yield points. The VM is a **stack machine**: pushes of constants, strings,
+globals and record pointers, compares, arithmetic and forward branches build the operand stack, and
+**commands** (`0x21 <index>` → the catalogue at `0x4F0F50`: 95 commands, each with its
+implementation address and parameter count) pop their arguments from it. This **resolves** the previous open question of how the action opcodes were
 enumerated: see the [Scripting Reference](DTE-Scripting-Reference) for the full tables.
 
 ## Outcomes [verified]
