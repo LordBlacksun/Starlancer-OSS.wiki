@@ -102,19 +102,19 @@ each:
 | `0x04` | the name, `0x20` bytes |
 | `0x24`, `0x28` | the first buffer and its bit count |
 | `0x2C`, `0x30` | the guaranteed buffer and its bit count |
-| `0x34` | the kills `DPIMESSAGE_SENDMYINDEX` brings (`0x004B7006`); `kills_add` adds to it too (`0x004B1512`) |
-| `0x38` | **[open]** |
+| `0x34` | the player's kills, which `DPIMESSAGE_SENDMYINDEX` (`0x004B7006`) and `DPGMESSAGE_KILLS` (`0x004B7699`) bring; `kills_add` adds to it (`0x004B1512`) |
+| `0x38` | the player's deaths in a deathmatch, which `DPGMESSAGE_KILLS` brings; `0x004B1580` adds to it (`0x004B15AB`). The local player's own pair is `skull_count` and the `MISS` dword at `0x030` (see [The `MISS` record](#the-miss-record)) |
 
 ### Message catalogue
 
 The game names its 80 messages in the table at `0x0050CA94` and logs each as it sends and receives
-it. Fields are given in bits, in the order the sender writes them, and each handler reads the same
-widths. A field named here was checked in code; the others have certain widths and **[open]**
-meanings. Every call that starts a message is accounted for: 26 direct calls of `0x004B9B40`, and
-57 of `0x004B9920`, of which four, with id 0, are the flush's ENDs and two lie in code Ghidra left
-outside any function (`0x004BB20F` in `0x004BB200`, `0x004BB25D` in `0x004BB230`). Ids 5, `0x29`
-and `0x2F` have handlers but no direct sender: no call passes them as a constant. **[inferred]**
-that none is sent with an id worked out at run time.
+it. Fields are given in bits, in the order the sender writes them. The widths are checked against
+both the sender and the handler, except where marked; a field named here was checked in code, and
+the others' meanings are **[open]**. Every call that starts a message is accounted for: 26 direct
+calls of `0x004B9B40`, and 57 of `0x004B9920`, of which four, with id 0, are the flush's ENDs and
+two lie in code Ghidra left outside any function (`0x004BB20F` in `0x004BB200`, `0x004BB25D` in
+`0x004BB230`). Ids 5, `0x29` and `0x2F` have handlers but no direct sender: no call passes them as
+a constant. **[inferred]** that none is sent with an id worked out at run time.
 
 #### Session messages
 
@@ -177,7 +177,7 @@ Gathered over the frame. "Everyone" is flag 2 or the local slot; "guaranteed" is
 | `0x2C` | `DPGMESSAGE_DM_SEND_RESYNC` | `0x004BAEB0`, everyone, guaranteed | 3; 9 | `0x004B8DCF` |
 | `0x2D` | `DPGMESSAGE_TAGBOMBOWNER` | `0x004BAF40`, everyone, guaranteed | 4; 4 | `0x004B8E03` |
 | `0x2E` | `DPGMESSAGE_TAGBOMBEXPLODES` | `0x004BAF80`, everyone, guaranteed | | `0x004B8E55` |
-| `0x2F` | `DPGMESSAGE_IONCANNONROTATION` | nothing | | `0x004B8E61` |
+| `0x2F` | `DPGMESSAGE_IONCANNONROTATION` | nothing | (32, which the handler reads into a local and does not use) | `0x004B8E61` |
 | `0x30` | `DPGMESSAGE_IONCANNONSTATE` | `0x004BAFC0`, everyone, guaranteed | 3 | `0x004B8EAA` |
 | `0x31` | `DPGMESSAGE_DISEASED` | `0x004BAFF0`, everyone, guaranteed | 3; 1 | `0x004B8EE3` |
 | `0x32` | `DPGMESSAGE_SETSHADOW` | `0x004BB030`, everyone, guaranteed | 4 | `0x004B8F13` |
@@ -187,9 +187,9 @@ Gathered over the frame. "Everyone" is flag 2 or the local slot; "guaranteed" is
 | `0x36` | `DPGMESSAGE_TRIGGERNUKE` | `0x004BB130`, everyone, guaranteed | 3 | `0x004B8FD2` |
 | `0x37` | `DPGMESSAGE_cSCRIPTSYNC` | `0x004BA410`, a slot its caller gives, guaranteed | 3 | `0x004B7A18` |
 | `0x38` | `DPGMESSAGE_SYNC_SCRIPT_START` | `0x004BA520`, a slot it is given, guaranteed | 8 | `0x004B776A`, SYNC_START's handler |
-| `0x39` | `DPGMESSAGE_AI_DECISION` | `0x004BA560`, everyone | 9; 11; 8; 8; 192 | `0x004B7A46` |
+| `0x39` | `DPGMESSAGE_AI_DECISION` | `0x004BA560`, everyone | 9, the slot; 11, the delay; 8, a value; then an order's 26-byte entry: 8, the order's number; where the number is not 105 (Fight, `0x69`; `0x004BA5B1`), 192, the entry's other 24 bytes; where it is, 9 the target (`+0x04`), 8 the component (`+0x06`), 5 from `+0x0E` and 11 from `+0x0A` | `0x004B7A46`: rebuilds the entry (the same branch at `0x004B7A9F`) and queues the order with `order_queue` (`0x00402660`) for that slot, due after the delay, with the value |
 | `0x3A` | `DPGMESSAGE_HOJ` | `0x004B9C70`, everyone, guaranteed | 9; 1; 1 | `0x004B7632` |
-| `0x3B` | `DPGMESSAGE_KILLS` | `0x004B9F20`, everyone | 32, `skull_count` | `0x004B7679` |
+| `0x3B` | `DPGMESSAGE_KILLS` | `0x004B9F20`, everyone | 32, `skull_count`; 32, the dword at `0x00562DF8`, the player's deaths in a deathmatch | `0x004B7679`: adds the differences to the sender's slot record `+0x34` (`kills_add`) and `+0x38` (`0x004B1580`, which acts only in a deathmatch) |
 | `0x3C` | `DPGMESSAGE_PICKEDUP_OBJECT` | `0x004BA0F0`, everyone, guaranteed | 3; 9 | `0x004B76C8` |
 | `0x3D` | `DPGMESSAGE_POWERUP_TRIGGERED` | `0x004BA140`, everyone, guaranteed | 3; 4 | `0x004B7714` |
 | `0x3E` | `DPGMESSAGE_RESPAWN_PICKUP` | `0x004BA180`, everyone, guaranteed | 5 | `0x004B7748` |
@@ -208,8 +208,11 @@ Gathered over the frame. "Everyone" is flag 2 or the local slot; "guaranteed" is
 | `0x4B` | `DPGMESSAGE_PROXMINE` | `0x004BB0F0`, everyone, guaranteed | 3; 9 | `0x004B8F9E` |
 | `0x4C` | `DPGMESSAGE_PLAYERGONE` | `0x004BB950`, everyone, guaranteed | 4, a slot | `0x004B93F6`: for the local player's slot, `mission_ending` 9; for another's, removes that player as `DPSYS_DESTROYPLAYERORGROUP` does (`0x004B6890`) |
 | `0x4D` | `DPGMESSAGE_PLAYERTARGET` | `player_target_send`, everyone, guaranteed | 9; 7 | `0x004B943C` |
-| `0x4E` | `DPGMESSAGE_NOVACANNONFIRED` | `0x004BB9C0`, everyone, guaranteed | 3, `player_index` | `0x004B949E` |
+| `0x4E` | `DPGMESSAGE_NOVACANNONFIRED` | `0x004BB9C0`, everyone, guaranteed | 3, `player_index`; 32, the charge, from the player's object's `+0x148` | `0x004B949E`: `nova_release` (`0x0047B3D0`) for that player's object, at that charge |
 | `0x4F` | `DPGMESSAGE_DROPPICKUP` | `0x004BAF90`, everyone, guaranteed | 9 | `0x004B8E82` |
+
+The entry `0x39` carries is OpenReliant's `OrderEntry`, whose layout, and Fight's number 105, come
+from its `docs/engine/orders.md`.
 
 ### Session set-up
 
@@ -226,8 +229,11 @@ Gathered over the frame. "Everyone" is flag 2 or the local slot; "guaranteed" is
     machine saves the restart point. For each mission the host takes slot 0 and sends SENDMYINDEX
     and a SETPLAYER to each other player, which answers with its own SENDMYINDEX; every machine
     sends SENDLOADOUT; then the host sends START and SYNC_START to each other player, and the
-    others wait for SYNC_START (`0x005DCCF8`) or the session's loss (`0x005DCCFC`). A machine whose
-    pilot is killed or captured, or picked up a third time, sends IAMDEAD.
+    others wait for SYNC_START (`0x005DCCF8`) or the session's loss (`0x005DCCFC`). As a mission
+    ends, a machine sends IAMDEAD (`0x004B9DA0`) for `mission_ending` 1 (killed), 3 (captured), 5
+    (a total failure), 6 (sent home for destroying a friend) and 7 (**[open]**: OpenReliant's
+    `mission_ending` does not name it), and for 2 at the third pickup (`pickup_count`); not for 4
+    (leaving from the pause menu) or 9.
   - **A deathmatch** (nonzero). The host takes slot 0. Each other machine sends REQGAMEINDEX and
     waits for its slot ("DP: Waiting for player object"), sends REQWORLDSTATE and waits for the
     world ("Waiting for world state"), then sends REQPLAYERSHIP and SENDPLAYERSHIP.
@@ -242,7 +248,8 @@ word-aligned bodies.
 - Reader stack: `FUN_00490930` / `FUN_004909D0` / `FUN_00490C40` / `FUN_0045E8D0`.
 - Writer: `FUN_00475650` (`game_save`; `gameflow.cpp`, which its allocation at `0x0047569D` names).
   It first writes a `0x1400`-byte block to `saves\test.bin` and returns false unless it can create
-  the file and write all of it; then it deletes the file and writes the save.
+  the file and write all of it; then it deletes the file and writes the save. A short write leaves
+  `test.bin` behind: that path closes the file and returns without removing it (`0x004756CC`).
 - Loader `FUN_00475430` walks a dispatch table of 5 rows `{ FOURCC, dest, size }` at `0x00500A20`
   (the first row's destination is at `0x00500A24`). It takes each chunk's size from the file and
   ignores the table's size column. This line gave the table as `PTR_DAT_00500A24` until 2026-09-29.
@@ -302,7 +309,7 @@ mission take `mission_number` from 1: mission n is at the list's address less 2,
 | `0x024` | `0x00562DEC` | i32 | the rank: the highest place in `rank_kills` that `skull_count` has reached. `mission_end_record` raises it and never lowers it (`0x00475B14`) |
 | `0x028` | `0x00562DF0` | i32 | `campaign_tier` |
 | `0x02C` | `0x00562DF4` | i32 | `skull_count` |
-| `0x030` | `0x00562DF8` | i32 | **[open]** `campaign_new` clears it, and otherwise only the deathmatch code uses it (`0x004AF650`, `0x004B09A0`, `0x004B1580`) |
+| `0x030` | `0x00562DF8` | i32 | the player's deaths in a deathmatch: where the local player's own ship explodes in a deathmatch, `0x004B1580` adds 1 (`0x00408866`, in OpenReliant's `explode_ship_init`), and `DPGMESSAGE_KILLS` sends it after `skull_count` (`0x004B9F20`); the other players' deaths are in their slot records' `+0x38` (see [Slot records](#slot-records)). `campaign_new` clears it, and otherwise it is used only in a deathmatch: `FUN_004AE860` clears it, `FUN_004AF650` and `FUN_004B06E0` read it, and `FUN_004B09A0` sets it. The campaign never sets it: the medal writer, which indexes from this address, is never called with medal 0 (`0x00475B5D`) |
 | `0x034` | `0x00562DFC` | i32[6] | the medals of `medal_of_mission`: medal n sets the dword at `0x00562DF8 + 4n` to 1 (`0x00475A40`), where the mission is rated a success with its bonus and did not end in a pickup (`mission_ending` 2) |
 | `0x04C` | `0x00562E14` | i32[6] | a second set, from the table at `0x0050099F`: missions 7, 11, 19, 21 and 25 set the dword at `0x00562E10 + 4n` to 1 for n from 1 to 5 as they end rated anything but a total failure (`0x00475A50`). The sixth is never set. `medal_display` reads both sets. **[inferred]** that these are its ribbons |
 | `0x064` | `0x00562E2C` | i16[28] | each mission's `mission_success` as it ended (`0x00475B43`); -1, as `campaign_new` sets them, for a mission not flown |
@@ -331,7 +338,8 @@ mission 28's kills are not recorded.
 - `0x0058A958` is the player's wing: six words, the player's -1 first, then five wingmen.
   OpenReliant's `campaign_pilots_reset` (`0x0049CD20`) sets both afresh for a new campaign, and its
   `objects.md` has a destroyed pilot taken off the wing and marked lost in the pool.
-- `update_pilots` (`0x0049CD70`; its assertion reads "Uh Oh, update pilots has run out") sets the
+- `update_pilots` (`0x0049CD70`; its assertion at `0x0049CE16` reads
+  `Uh-Oh!  update_pilots has run out of replacement pilots`) sets the
   wing's fifth and sixth pilots by `mission_number`, then fills each of the second to sixth places
   that holds -1 (a pilot lost) with the first free pilot of the pool, and marks that one taken.
   `mission_end_record` calls it (`0x00475BE8`), and so does `0x00493DCC`.
@@ -392,7 +400,7 @@ Key/joystick binds live in `[KeyConfig]`/`[JoyConfig]` (defaults in `sdefault.tx
 ## Open items
 
 - **Saves.** The layouts above are read from the code alone; a real saved game and a real
-  `profile.bin` should be checked against them. Also open: the `MISS` dword at `0x030`; which medal
+  `profile.bin` should be checked against them. Also open: which medal
   each word of the two award sets at `0x034` and `0x04C` stands for; what the loadout's word at
   `0x150` and its 40 bytes at `0x152` hold; the unreferenced bytes at `0x146` and `0x17A`.
 - **Network.** The meaning of most game messages' fields (their widths are certain), which needs
