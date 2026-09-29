@@ -52,14 +52,18 @@ Because four file numbers are skipped, the player‑facing "Mission N" is offset
 - **Slot 25 → `mission251.dte`** on replay (flag `DAT_00587CDC == 1`, load line 86341). [verified]
 - **Slot 3 → `mission311.dte`** at one load path (line 86343) — so **`mission3.dte` appears unused /
   superseded**. A cutting‑room‑floor candidate alongside the non‑existent files **12, 13, 17, 22**.
-- `mission191` / `mission271` match `mission19` / `mission27` by content (variant files); exact load
-  condition open. [inferred]
+- `mission191` resembles `mission19` but is not the same mission (36 flight groups to 47, with its
+  own `Petrovwing`, `kamovs` and `warpgate`), and the campaign never loads it: `WinMain` names
+  `mission%d.dte` by `mission_number`, with only `mission251` (mission 25's second part) and
+  `mission311` (mission 3 in a multiplayer game) apart, and nothing sets `mission_number` to 191.
+  [verified 2026-09-29; this line said the two files match by content until then]
+- `mission271` against `mission27`: load condition still open.
 
 ## Tables (indexed by mission number)
 
 | Table | Addr | Holds |
 |---|---|---|
-| Title ID | `DAT_004E5C78` | short → `FUN_00491030(id)` → title string (resource; not yet resolved) |
+| Mission number shown | `DAT_004E5C78` | short: the mission number the player knows, indexed by file number. `0x00475BFC` passes it to `sprintf`; `language_string` gets only the string id `0x18A`. This row said "Title ID → title string" until 2026-09-29 |
 | Earned grade | `DAT_00562E2A` | the 0–4 outcome grade you got, per mission |
 | Bonus‑cutscene flag | `DAT_005009BB` | if set & grade == 4, play a reward movie |
 
@@ -68,8 +72,9 @@ Outcome grades (`DAT_0052A428`): 0 Failure · 1 Partial Failure · 2 Partial Suc
 
 ## Open items
 
-Official mission **titles** (resolve `DAT_004E5C78` → `FUN_00491030` → the string resource); the exact
-load conditions for `mission191` / `mission271` and `mission3` vs `mission311`.
+The load condition for `mission271`. (Resolved 2026-09-29: `DAT_004E5C78` holds the mission numbers
+the player sees, not title ids; `mission191` is never loaded; `mission311` is mission 3 in a
+multiplayer game.)
 
 See also: [Missions, AI & Scripting](Missions-AI-and-Scripting) · [`.DTE` Scripting Reference](DTE-Scripting-Reference).
 
