@@ -51,7 +51,8 @@ binary is published. Patches produced from this research should target the user'
 - Disassemble the set-projection routine behind the `DAT_00588730 + 0x40` vtable to settle the
   projection scale/centre math (the last step for a correct Hor+ widescreen FOV).
 - Enumerate the `.DTE` **action opcodes** (`+0x16`) from the executor `FUN_00453210`.
-- Field-map the IFF `'MISS'` save chunk and the `0xD0` `profile.bin` blob against real files.
+- Check the saved game and `profile.bin` layouts, field-mapped from the code on 2026-09-29
+  ([the `MISS` record](Networking-and-Save-Formats#the-miss-record)), against real files.
 - Document the `.SHP` model format end-to-end (loader `FUN_004A44D0`).
 
 ---

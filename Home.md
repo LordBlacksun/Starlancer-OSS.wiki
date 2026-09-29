@@ -62,6 +62,9 @@ The build retains verbose diagnostics that leak the **source tree**: `lancer\gam
     in-game↔`.dte` numbering map, and where Foster's Last Stand / Dark Reign sit.
 - **[Networking & Save Formats](Networking-and-Save-Formats)** — DirectPlay, IFF saved games,
   `profile.bin`, the radio's `.fm8` face films, key/joystick config.
+  - The [message catalogue](Networking-and-Save-Formats#message-catalogue) (all 80 of the game's
+    DirectPlay messages, with their fields and handlers) and the saved game
+    [field by field](Networking-and-Save-Formats#the-miss-record).
 - **[Reverse-Engineering Notes](Reverse-Engineering-Notes)** — provenance, method, coverage, caveats.
 
 > **Modern-Windows fixes** — boot-video skip, DirectDraw/D3D7 wrappers, resolution/widescreen, DRM,
