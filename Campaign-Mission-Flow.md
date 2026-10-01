@@ -50,8 +50,16 @@ Because four file numbers are skipped, the player‑facing "Mission N" is offset
 ## Variants & unused content
 
 - **Slot 25 → `mission251.dte`** on replay (flag `DAT_00587CDC == 1`, load line 86341). [verified]
-- **Slot 3 → `mission311.dte`** at one load path (line 86343) — so **`mission3.dte` appears unused /
-  superseded**. A cutting‑room‑floor candidate alongside the non‑existent files **12, 13, 17, 22**.
+- **Slot 3 has two files.** The single-player campaign, flown from the ship's rooms (`vr_rooms`),
+  loads `mission%d.dte` (line 86719), so its mission 3 is **`mission3.dte`**: the player is sent
+  through the proto gate (order 26), fights at it, destroys its power core and escapes back through
+  the tunnel. A multiplayer session that is not a deathmatch map (`interface_run` returns "fly" only
+  from the multiplayer session screens; `multiplayer_mission` 0) loads **`mission311.dte`** for
+  slot 3 (line 86343): it still places the proto gate and its script blows the gate's core (part 20,
+  order 11), but it never sends the player's wing through the gate. Most likely co-op. [load lines
+  and the multiplayer entries verified 2026-10-01, from user ground-truth that the trip through the
+  gate is not in `mission311.dte`; co-op specifically inferred; this line called `mission3.dte`
+  unused until then] The files that do not exist are **12, 13, 17, 22**.
 - `mission191` resembles `mission19` but is not the same mission (36 flight groups to 47, with its
   own `Petrovwing`, `kamovs` and `warpgate`), and the campaign never loads it: `WinMain` names
   `mission%d.dte` by `mission_number`, with only `mission251` (mission 25's second part) and
@@ -74,7 +82,8 @@ Outcome grades (`DAT_0052A428`): 0 Failure · 1 Partial Failure · 2 Partial Suc
 
 The load condition for `mission271`. (Resolved 2026-09-29: `DAT_004E5C78` holds the mission numbers
 the player sees, not title ids; `mission191` is never loaded; `mission311` is mission 3 in a
-multiplayer game.)
+multiplayer game. Resolved 2026-10-01: the single-player mission 3 is `mission3.dte`, and the
+multiplayer game is most likely co-op.)
 
 See also: [Missions, AI & Scripting](Missions-AI-and-Scripting) · [`.DTE` Scripting Reference](DTE-Scripting-Reference).
 

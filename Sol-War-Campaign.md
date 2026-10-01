@@ -58,7 +58,8 @@ in-fiction date from the wiki.
 | 23 | `mission27` | Final | Feb 16 2162 | Jupiter | Yamato | Destroy CS Pukov; break the Black Guard | **CS Pukov** (Adm. Petrov) |
 | 24 | `mission28` | Final | Feb 28 2162 | Jupiter | Yamato | Destroy the command station CS Borodin | **CS Borodin** (Kulov & Ivan Petrov) |
 
-¹ Slot 3 loads the shipped variant `mission311.dte`; `mission3.dte` is a superseded earlier cut.
+¹ The single-player campaign loads `mission3.dte` for slot 3; `mission311.dte`, which never sends the
+player through the gate, is mission 3 in a multiplayer game (most likely co-op).
 ² On replay, slot 25 swaps in `mission251.dte`. (Both per
 [Campaign Mission Flow](Campaign-Mission-Flow).)
 
@@ -193,9 +194,8 @@ state** and **variant files**:
 The wiki documents **four cut missions** recovered from config files: a Limpet-ship boarding raid
 (M11–M12), a surprise attack on the CS Gegarin in a Kaiserlauden asteroid ambush (M14–M15), and a
 race to stop a strike on Alliance Command off Neptune (M18–M19), plus leftover assets implying planned
-**ground-operations support**. This dovetails with our RE-side **unused mission files** (`mission3`
-superseded by `mission311`; the never-loaded `mission191`/`mission271`; the absent file numbers
-12/13/17/22) — see [Campaign Mission Flow](Campaign-Mission-Flow).
+**ground-operations support**. This dovetails with our RE-side **unused mission files** (the
+never-loaded `mission191`/`mission271`; the absent file numbers 12/13/17/22) — see [Campaign Mission Flow](Campaign-Mission-Flow).
 
 ---
 
